@@ -30,7 +30,8 @@
   color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html, body { height: 100%; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
 body {
   font-family: var(--font-body);
   font-size: calc(var(--u) * 2);
@@ -55,12 +56,14 @@ button { font: inherit; color: inherit; }
 }
 
 /* Left column */
-.left { position: relative; display: grid; grid-template-rows: 1fr auto; gap: calc(var(--u) * 2.2); min-height: 0; }
+.left { position: relative; display: grid; grid-template-rows: auto auto; align-content: space-between; gap: calc(var(--u) * 2.2); }
 .watermark { position: absolute; right: calc(var(--u) * -1); top: calc(var(--u) * -1); width: calc(var(--u) * 17); height: calc(var(--u) * 17); color: var(--amber); opacity: 0.07; transform: rotate(14deg); pointer-events: none; }
-.hero { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 1.3); min-height: 0; }
+.hero { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 1.3); }
 .eyebrow { display: flex; align-items: center; gap: calc(var(--u) * 0.9); margin: 0; font-size: calc(var(--u) * 1.7); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber-text); }
 .eyebrow svg { flex: none; width: calc(var(--u) * 2.6); height: calc(var(--u) * 2.6); }
 h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: calc(var(--u) * 7.4); line-height: 0.95; letter-spacing: -0.025em; overflow-wrap: anywhere; }
+.blocks { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 1.3); max-width: 100%; min-width: 0; }
+.blocks:empty { display: none; }
 .tagline { margin: 0; max-width: calc(var(--u) * 40); font-size: calc(var(--u) * 2.5); line-height: 1.3; font-weight: 500; }
 .menu { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 0.3) calc(var(--u) * 1.1); list-style: none; margin: 0; padding: 0; font-size: calc(var(--u) * 2); color: var(--muted); }
 .menu li + li::before { content: "\00b7"; margin-right: calc(var(--u) * 1.1); color: var(--amber-text); font-weight: 700; }
@@ -125,7 +128,7 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
 .hint { margin: 0; color: var(--muted); font-size: calc(var(--u) * 1.7); }
 .editor { display: grid; gap: calc(var(--u) * 1.6); }
 .gbox { display: grid; gap: calc(var(--u) * 1.2); padding: calc(var(--u) * 2); background: var(--ink); border: calc(var(--u) * 0.15) solid var(--line); border-radius: calc(var(--u) * 1.6); }
-.gbox .field input { background: var(--panel); }
+.gbox .field input, .gbox .field select, .gbox .field textarea { background: var(--panel); }
 .gbox-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: calc(var(--u) * 1); font-size: calc(var(--u) * 1.9); }
 .row-acts { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 0.8); }
 .orow { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 0.8) calc(var(--u) * 1); }
@@ -173,9 +176,7 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
     <header class="hero">
       <p class="eyebrow" id="eyebrow"><svg fill="currentColor" aria-hidden="true"><use href="#paw"/></svg><span id="eyebrow-text"></span></p>
       <h1 id="title"></h1>
-      <p class="tagline" id="tagline"></p>
-      <ul class="menu" id="menu"></ul>
-      <p class="when" id="when"></p>
+      <div class="blocks" id="blocks"></div>
     </header>
 
     <section class="wifi" id="wifi" aria-label="Wi-Fi">
@@ -241,9 +242,17 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
         <h3 id="s-text">Page text</h3>
         <div class="field"><label for="f-eyebrow">Small heading above the title</label><input id="f-eyebrow" type="text" maxlength="60"></div>
         <div class="field"><label for="f-title">Title</label><input id="f-title" type="text" maxlength="40"></div>
-        <div class="field"><label for="f-tagline">Tagline</label><textarea id="f-tagline" rows="2" maxlength="200"></textarea></div>
-        <div class="field"><label for="f-menu">Activities, one per line</label><textarea id="f-menu" rows="5"></textarea></div>
-        <div class="field"><label for="f-when">Day and time</label><input id="f-when" type="text" maxlength="100" placeholder="Every Friday, 6 pm to late"></div>
+      </section>
+
+      <section class="set" aria-labelledby="s-blocks">
+        <h3 id="s-blocks">Left side blocks</h3>
+        <p class="hint">These show under the title, in this order. Add as many as you like, or remove them all.</p>
+        <div class="editor" id="beditor"></div>
+        <div class="row-acts">
+          <button class="btn" id="add-para" type="button">Add a paragraph</button>
+          <button class="btn" id="add-list" type="button">Add a list</button>
+          <button class="btn" id="add-pill" type="button">Add a badge</button>
+        </div>
       </section>
 
       <section class="set" aria-labelledby="s-board">
@@ -284,7 +293,7 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
   'use strict';
 
   var KEY = 'pack-night-v2';
-  var MAX_GROUPS = 8, MAX_OPTS = 8, MAX_MENU = 12;
+  var MAX_GROUPS = 8, MAX_OPTS = 8, MAX_MENU = 12, MAX_BLOCKS = 8;
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) {
@@ -300,9 +309,11 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
     return {
       eyebrow: 'Weekly open door',
       title: 'Pack Night',
-      tagline: 'Our door is open to the whole pack. Come when you can, no pressure.',
-      menu: ['Movies', 'Music', 'Games', 'Hot tub', 'Snacks'],
-      when: 'Every week · day and time coming soon',
+      blocks: [
+        { id: 'b-tag', type: 'text', text: 'Our door is open to the whole pack. Come when you can, no pressure.' },
+        { id: 'b-menu', type: 'list', text: 'Movies\nMusic\nGames\nHot tub\nSnacks' },
+        { id: 'b-when', type: 'pill', text: 'Every week \u00b7 day and time coming soon' }
+      ],
       wifiLabel: 'Wi-Fi network',
       passLabel: 'Password',
       boardTitle: 'Check in',
@@ -339,8 +350,6 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
     var c = {
       eyebrow: str(raw.eyebrow, d.eyebrow, 60),
       title: str(raw.title, d.title, 40),
-      tagline: str(raw.tagline, d.tagline, 200),
-      when: str(raw.when, d.when, 100),
       wifiLabel: str(raw.wifiLabel, d.wifiLabel, 40),
       passLabel: str(raw.passLabel, d.passLabel, 40),
       boardTitle: str(raw.boardTitle, d.boardTitle, 40),
@@ -350,9 +359,6 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
     };
     var rc = raw.colors && typeof raw.colors === 'object' ? raw.colors : {};
     c.colors = { bg: hexOr(rc.bg, d.colors.bg), accent: hexOr(rc.accent, d.colors.accent), hi: hexOr(rc.hi, d.colors.hi) };
-    c.menu = Array.isArray(raw.menu)
-      ? raw.menu.map(function (x) { return typeof x === 'string' ? x.trim().slice(0, 40) : ''; }).filter(Boolean).slice(0, MAX_MENU)
-      : d.menu;
 
     var seen = {};
     function fresh(id) {
@@ -361,6 +367,33 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
       seen[id] = true;
       return id;
     }
+    var rawBlocks;
+    if (Array.isArray(raw.blocks)) {
+      rawBlocks = raw.blocks;
+    } else {
+      // Pages saved before blocks existed kept a tagline, an activities list and a day and time.
+      var tg = str(raw.tagline, null, 300), wh = str(raw.when, null, 100);
+      var mn = Array.isArray(raw.menu) ? raw.menu.filter(function (x) { return typeof x === 'string'; }).join('\n') : null;
+      rawBlocks = [
+        { id: 'b-tag', type: 'text', text: tg === null ? d.blocks[0].text : tg },
+        { id: 'b-menu', type: 'list', text: mn === null ? d.blocks[1].text : mn },
+        { id: 'b-when', type: 'pill', text: wh === null ? d.blocks[2].text : wh }
+      ];
+    }
+    c.blocks = [];
+    rawBlocks.slice(0, MAX_BLOCKS).forEach(function (b) {
+      if (!b || typeof b !== 'object') return;
+      var type = b.type === 'list' || b.type === 'pill' ? b.type : 'text';
+      var text = str(b.text, '', 600);
+      if (type === 'list') {
+        text = text.split('\n').map(function (x) { return x.trim().slice(0, 40); }).filter(Boolean).slice(0, MAX_MENU).join('\n');
+      } else {
+        text = text.trim().slice(0, type === 'pill' ? 100 : 300);
+      }
+      if (!text) return;
+      c.blocks.push({ id: fresh(b.id), type: type, text: text });
+    });
+
     var src = Array.isArray(raw.groups) ? raw.groups : d.groups;
     c.groups = [];
     src.slice(0, MAX_GROUPS).forEach(function (g) {
@@ -530,12 +563,17 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
     $('eyebrow-text').textContent = c.eyebrow;
     $('eyebrow').hidden = !c.eyebrow;
     setText('title', c.title);
-    setText('tagline', c.tagline);
-    setText('when', c.when);
-    var menu = $('menu');
-    menu.textContent = '';
-    c.menu.forEach(function (m) { menu.appendChild(el('li', null, m)); });
-    menu.hidden = !c.menu.length;
+    var blocks = $('blocks');
+    blocks.textContent = '';
+    c.blocks.forEach(function (b) {
+      if (b.type === 'list') {
+        var ul = el('ul', 'menu');
+        b.text.split('\n').forEach(function (m) { if (m) ul.appendChild(el('li', null, m)); });
+        blocks.appendChild(ul);
+      } else {
+        blocks.appendChild(el('p', b.type === 'pill' ? 'when' : 'tagline', b.text));
+      }
+    });
     $('wifi-label').textContent = c.wifiLabel;
     $('pass-label').textContent = c.passLabel;
     setText('board-title', c.boardTitle);
@@ -736,7 +774,7 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
   var draft = null, dwifi = null;
 
   var BIND = [
-    ['f-eyebrow', 'eyebrow'], ['f-title', 'title'], ['f-tagline', 'tagline'], ['f-when', 'when'],
+    ['f-eyebrow', 'eyebrow'], ['f-title', 'title'],
     ['f-wifilabel', 'wifiLabel'], ['f-passlabel', 'passLabel'],
     ['f-boardtitle', 'boardTitle'], ['f-boardhint', 'boardHint'], ['f-undo', 'undoLabel'], ['f-reset', 'resetLabel']
   ];
@@ -744,7 +782,6 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
   BIND.forEach(function (b) {
     $(b[0]).addEventListener('input', function () { if (draft) draft[b[1]] = $(b[0]).value; });
   });
-  $('f-menu').addEventListener('input', function () { if (draft) draft.menu = $('f-menu').value.split('\n'); });
   $('f-ssid').addEventListener('input', function () { if (dwifi) dwifi.ssid = $('f-ssid').value; });
   $('f-pass').addEventListener('input', function () { if (dwifi) dwifi.pass = $('f-pass').value; });
   $('f-sec').addEventListener('change', function () { if (dwifi) dwifi.sec = $('f-sec').value; });
@@ -852,6 +889,7 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
       host.appendChild(box);
     });
     $('add-group').disabled = draft.groups.length >= MAX_GROUPS;
+    buildBlockEditor();
   }
 
   $('add-group').addEventListener('click', function () {
@@ -863,12 +901,82 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
     rebuildEditor('e-' + g.id + '-label');
   });
 
+  var BLOCK_TYPES = [['text', 'Paragraph'], ['list', 'List with dots between items'], ['pill', 'Badge with an outline']];
+  var BLOCK_HINT = {
+    text: 'Shown as larger text under the title.',
+    list: 'One item per line. Shown in a row with dots between them.',
+    pill: 'Shown in an outlined badge, like the day and time.'
+  };
+  var BLOCK_MAX = { text: 300, list: 600, pill: 100 };
+
+  function buildBlockEditor() {
+    var host = $('beditor');
+    host.textContent = '';
+    if (!draft.blocks.length) {
+      host.appendChild(el('p', 'hint', 'No blocks. The left side shows only the title and the Wi-Fi.'));
+    }
+    draft.blocks.forEach(function (b, bi) {
+      var q = 'block ' + (bi + 1);
+      var box = el('div', 'gbox');
+      var top = el('div', 'gbox-top');
+      top.appendChild(el('strong', null, 'Block ' + (bi + 1)));
+      var acts = el('div', 'row-acts');
+      acts.appendChild(smallBtn('Up', bi === 0, function () { moveItem(draft.blocks, bi, -1); rebuildEditor(); }, 'Move ' + q + ' up'));
+      acts.appendChild(smallBtn('Down', bi === draft.blocks.length - 1, function () { moveItem(draft.blocks, bi, 1); rebuildEditor(); }, 'Move ' + q + ' down'));
+      acts.appendChild(smallBtn('Remove', false, function () { draft.blocks.splice(bi, 1); rebuildEditor(); }, 'Remove ' + q));
+      top.appendChild(acts);
+      box.appendChild(top);
+
+      var tf = el('div', 'field');
+      var tl = el('label', null, 'Type');
+      tl.setAttribute('for', 'e-' + b.id + '-type');
+      var sel = document.createElement('select');
+      sel.id = 'e-' + b.id + '-type';
+      BLOCK_TYPES.forEach(function (t) {
+        var op = el('option', null, t[1]);
+        op.value = t[0];
+        sel.appendChild(op);
+      });
+      sel.value = b.type;
+      sel.addEventListener('change', function () { b.type = sel.value; rebuildEditor('e-' + b.id + '-type'); });
+      tf.appendChild(tl);
+      tf.appendChild(sel);
+      box.appendChild(tf);
+
+      var xf = el('div', 'field');
+      var xl = el('label', null, b.type === 'list' ? 'Items' : 'Text');
+      xl.setAttribute('for', 'e-' + b.id + '-text');
+      var ta = document.createElement('textarea');
+      ta.id = 'e-' + b.id + '-text';
+      ta.rows = b.type === 'list' ? 4 : (b.type === 'pill' ? 1 : 2);
+      ta.maxLength = BLOCK_MAX[b.type];
+      ta.value = b.text;
+      ta.addEventListener('input', function () { b.text = ta.value; });
+      xf.appendChild(xl);
+      xf.appendChild(ta);
+      box.appendChild(xf);
+      box.appendChild(el('p', 'hint', BLOCK_HINT[b.type]));
+      host.appendChild(box);
+    });
+    var full = draft.blocks.length >= MAX_BLOCKS;
+    ['add-para', 'add-list', 'add-pill'].forEach(function (id) { $(id).disabled = full; });
+  }
+
+  function addBlock(type) {
+    if (!draft || draft.blocks.length >= MAX_BLOCKS) return;
+    var b = { id: uid(), type: type, text: '' };
+    draft.blocks.push(b);
+    rebuildEditor('e-' + b.id + '-text');
+  }
+  $('add-para').addEventListener('click', function () { addBlock('text'); });
+  $('add-list').addEventListener('click', function () { addBlock('list'); });
+  $('add-pill').addEventListener('click', function () { addBlock('pill'); });
+
   function fillForm() {
     $('f-ssid').value = dwifi.ssid;
     $('f-pass').value = dwifi.pass;
     $('f-sec').value = dwifi.sec;
     BIND.forEach(function (b) { $(b[0]).value = draft[b[1]]; });
-    $('f-menu').value = draft.menu.join('\n');
     $('f-c-bg').value = draft.colors.bg;
     $('f-c-accent').value = draft.colors.accent;
     $('f-c-hi').value = draft.colors.hi;
