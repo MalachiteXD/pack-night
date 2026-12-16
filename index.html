@@ -84,15 +84,13 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
 .board h2 { margin: 0; font-family: var(--font-display); font-size: calc(var(--u) * 4); font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; }
 .board-head p { margin: 0; color: var(--muted); font-size: calc(var(--u) * 1.8); }
 #groups { display: grid; gap: calc(var(--u) * 1.6); }
-.group { display: grid; gap: calc(var(--u) * 1); --basis: calc(var(--u) * 10.5); }
-.group[data-n="1"], .group[data-n="2"] { --basis: calc(var(--u) * 14); }
-.group[data-n="4"] { --basis: calc(var(--u) * 8.5); }
+.group { display: grid; gap: calc(var(--u) * 1); }
 .group-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: calc(var(--u) * 1.2); }
 .group-head h3 { margin: 0; font-size: calc(var(--u) * 1.7); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
 .note { color: var(--muted); font-size: calc(var(--u) * 1.7); }
 .stat { margin-left: auto; color: var(--sage-text); font-size: calc(var(--u) * 1.8); font-weight: 700; }
 .opts { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 1.2); }
-.opt { position: relative; flex: 1 1 var(--basis); min-height: max(48px, calc(var(--u) * 6.2)); padding: calc(var(--u) * 0.8) calc(var(--u) * 1.1); font-size: calc(var(--u) * 2.05); font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; background: var(--panel-hi); border: calc(var(--u) * 0.2) solid var(--line); border-radius: calc(var(--u) * 1.5); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform 0.08s ease, border-color 0.15s ease, background-color 0.15s ease; }
+.opt { position: relative; flex: 1 1 calc((100% - var(--u) * 2.4) / 3 - 1px); min-width: 0; min-height: max(48px, calc(var(--u) * 6.2)); padding: calc(var(--u) * 0.8) calc(var(--u) * 0.7); font-size: calc(var(--u) * 1.9); font-weight: 700; line-height: 1.15; overflow-wrap: break-word; background: var(--panel-hi); border: calc(var(--u) * 0.2) solid var(--line); border-radius: calc(var(--u) * 1.5); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform 0.08s ease, border-color 0.15s ease, background-color 0.15s ease; }
 .opt:active { transform: scale(0.97); }
 .opt.has { border-color: var(--sage); background: var(--sage-tint); }
 .opt.pulse { animation: pulse 0.45s ease-out; }
@@ -150,7 +148,6 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
   .left { grid-template-rows: auto auto; }
   .board { overflow: visible; }
   .qr { width: calc(var(--u) * 24); }
-  .group[data-n="4"] { --basis: calc(var(--u) * 17); }
   .sheet-body { padding: calc(var(--u) * 2.4); }
   .sheet-actions { padding: calc(var(--u) * 1.6) calc(var(--u) * 2.4); }
 }
@@ -557,7 +554,6 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
     statEls = {};
     state.cfg.groups.forEach(function (g) {
       var wrap = el('div', 'group');
-      wrap.setAttribute('data-n', String(Math.min(g.opts.length, 4)));
       var head = el('div', 'group-head');
       if (g.label) head.appendChild(el('h3', null, g.label));
       if (g.note) head.appendChild(el('span', 'note', g.note));
