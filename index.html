@@ -64,6 +64,8 @@ button { font: inherit; color: inherit; }
 h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: calc(var(--u) * 7.4); line-height: 0.95; letter-spacing: -0.025em; overflow-wrap: anywhere; }
 .blocks { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 1.3); max-width: 100%; min-width: 0; }
 .blocks:empty { display: none; }
+.pills { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: calc(var(--u) * 1.1) calc(var(--u) * 1.2); max-width: 100%; }
+.pills .when { margin: 0; text-align: center; overflow-wrap: anywhere; }
 .tagline { margin: 0; max-width: calc(var(--u) * 40); font-size: calc(var(--u) * 2.5); line-height: 1.3; font-weight: 500; }
 .menu { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 0.3) calc(var(--u) * 1.1); list-style: none; margin: 0; padding: 0; font-size: calc(var(--u) * 2); color: var(--muted); }
 .menu li + li::before { content: "\00b7"; margin-right: calc(var(--u) * 1.1); color: var(--amber-text); font-weight: 700; }
@@ -251,7 +253,7 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
         <div class="row-acts">
           <button class="btn" id="add-para" type="button">Add a paragraph</button>
           <button class="btn" id="add-list" type="button">Add a list</button>
-          <button class="btn" id="add-pill" type="button">Add a badge</button>
+          <button class="btn" id="add-pill" type="button">Add badges</button>
         </div>
       </section>
 
@@ -293,7 +295,7 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
   'use strict';
 
   var KEY = 'pack-night-v2';
-  var MAX_GROUPS = 8, MAX_OPTS = 8, MAX_MENU = 12, MAX_BLOCKS = 8;
+  var MAX_GROUPS = 8, MAX_OPTS = 8, MAX_MENU = 12, MAX_BLOCKS = 8, MAX_PILLS = 8;
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) {
@@ -312,7 +314,7 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
       blocks: [
         { id: 'b-tag', type: 'text', text: 'Our door is open to the whole pack. Come when you can, no pressure.' },
         { id: 'b-menu', type: 'list', text: 'Movies\nMusic\nGames\nHot tub\nSnacks' },
-        { id: 'b-when', type: 'pill', text: 'Every week \u00b7 day and time coming soon' }
+        { id: 'b-when', type: 'pill', items: ['Every week \u00b7 day and time coming soon'] }
       ],
       wifiLabel: 'Wi-Fi network',
       passLabel: 'Password',
@@ -377,18 +379,26 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
       rawBlocks = [
         { id: 'b-tag', type: 'text', text: tg === null ? d.blocks[0].text : tg },
         { id: 'b-menu', type: 'list', text: mn === null ? d.blocks[1].text : mn },
-        { id: 'b-when', type: 'pill', text: wh === null ? d.blocks[2].text : wh }
+        { id: 'b-when', type: 'pill', text: wh === null ? d.blocks[2].items[0] : wh }
       ];
     }
     c.blocks = [];
     rawBlocks.slice(0, MAX_BLOCKS).forEach(function (b) {
       if (!b || typeof b !== 'object') return;
       var type = b.type === 'list' || b.type === 'pill' ? b.type : 'text';
+      if (type === 'pill') {
+        // Older saves kept a single text; split it into one badge per line.
+        var items = Array.isArray(b.items) ? b.items : str(b.text, '', 600).split('\n');
+        items = items.map(function (x) { return typeof x === 'string' ? x.trim().slice(0, 100) : ''; }).filter(Boolean).slice(0, MAX_PILLS);
+        if (!items.length) return;
+        c.blocks.push({ id: fresh(b.id), type: 'pill', items: items });
+        return;
+      }
       var text = str(b.text, '', 600);
       if (type === 'list') {
         text = text.split('\n').map(function (x) { return x.trim().slice(0, 40); }).filter(Boolean).slice(0, MAX_MENU).join('\n');
       } else {
-        text = text.trim().slice(0, type === 'pill' ? 100 : 300);
+        text = text.trim().slice(0, 300);
       }
       if (!text) return;
       c.blocks.push({ id: fresh(b.id), type: type, text: text });
@@ -570,8 +580,12 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
         var ul = el('ul', 'menu');
         b.text.split('\n').forEach(function (m) { if (m) ul.appendChild(el('li', null, m)); });
         blocks.appendChild(ul);
+      } else if (b.type === 'pill') {
+        var pills = el('div', 'pills');
+        b.items.forEach(function (t) { pills.appendChild(el('p', 'when', t)); });
+        blocks.appendChild(pills);
       } else {
-        blocks.appendChild(el('p', b.type === 'pill' ? 'when' : 'tagline', b.text));
+        blocks.appendChild(el('p', 'tagline', b.text));
       }
     });
     $('wifi-label').textContent = c.wifiLabel;
@@ -901,13 +915,31 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
     rebuildEditor('e-' + g.id + '-label');
   });
 
-  var BLOCK_TYPES = [['text', 'Paragraph'], ['list', 'List with dots between items'], ['pill', 'Badge with an outline']];
+  var BLOCK_TYPES = [['text', 'Paragraph'], ['list', 'List with dots between items'], ['pill', 'Badges with an outline']];
   var BLOCK_HINT = {
     text: 'Shown as larger text under the title.',
     list: 'One item per line. Shown in a row with dots between them.',
-    pill: 'Shown in an outlined badge, like the day and time.'
+    pill: 'Each badge has an outline. Two fit on a line.'
   };
-  var BLOCK_MAX = { text: 300, list: 600, pill: 100 };
+  var BLOCK_MAX = { text: 300, list: 600 };
+
+  function pillItems(text) {
+    return String(text || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, MAX_PILLS);
+  }
+
+  function changeBlockType(b, next) {
+    var prev = b.type;
+    if (prev === next) return;
+    if (prev === 'pill') {
+      b.text = (b.items || []).map(function (x) { return x.trim(); }).filter(Boolean).join(next === 'list' ? '\n' : ', ');
+      delete b.items;
+    } else if (next === 'pill') {
+      b.items = pillItems(b.text);
+      if (!b.items.length) b.items = [''];
+      delete b.text;
+    }
+    b.type = next;
+  }
 
   function buildBlockEditor() {
     var host = $('beditor');
@@ -938,23 +970,50 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
         sel.appendChild(op);
       });
       sel.value = b.type;
-      sel.addEventListener('change', function () { b.type = sel.value; rebuildEditor('e-' + b.id + '-type'); });
+      sel.addEventListener('change', function () { changeBlockType(b, sel.value); rebuildEditor('e-' + b.id + '-type'); });
       tf.appendChild(tl);
       tf.appendChild(sel);
       box.appendChild(tf);
 
-      var xf = el('div', 'field');
-      var xl = el('label', null, b.type === 'list' ? 'Items' : 'Text');
-      xl.setAttribute('for', 'e-' + b.id + '-text');
-      var ta = document.createElement('textarea');
-      ta.id = 'e-' + b.id + '-text';
-      ta.rows = b.type === 'list' ? 4 : (b.type === 'pill' ? 1 : 2);
-      ta.maxLength = BLOCK_MAX[b.type];
-      ta.value = b.text;
-      ta.addEventListener('input', function () { b.text = ta.value; });
-      xf.appendChild(xl);
-      xf.appendChild(ta);
-      box.appendChild(xf);
+      if (b.type === 'pill') {
+        if (!b.items) b.items = [];
+        b.items.forEach(function (t, pi) {
+          var a = 'badge ' + (pi + 1) + ' of ' + q;
+          var row = el('div', 'orow');
+          var inp = document.createElement('input');
+          inp.type = 'text';
+          inp.id = 'e-' + b.id + '-p' + pi;
+          inp.value = t;
+          inp.maxLength = 100;
+          inp.placeholder = 'Badge text';
+          inp.setAttribute('aria-label', 'Text of ' + a);
+          inp.addEventListener('input', function () { b.items[pi] = inp.value; });
+          row.appendChild(inp);
+          row.appendChild(smallBtn('Up', pi === 0, function () { moveItem(b.items, pi, -1); rebuildEditor(); }, 'Move ' + a + ' up'));
+          row.appendChild(smallBtn('Down', pi === b.items.length - 1, function () { moveItem(b.items, pi, 1); rebuildEditor(); }, 'Move ' + a + ' down'));
+          row.appendChild(smallBtn('Remove', false, function () { b.items.splice(pi, 1); rebuildEditor(); }, 'Remove ' + a));
+          box.appendChild(row);
+        });
+        if (b.items.length < MAX_PILLS) {
+          box.appendChild(smallBtn('Add a badge', false, function () {
+            b.items.push('');
+            rebuildEditor('e-' + b.id + '-p' + (b.items.length - 1));
+          }));
+        }
+      } else {
+        var xf = el('div', 'field');
+        var xl = el('label', null, b.type === 'list' ? 'Items' : 'Text');
+        xl.setAttribute('for', 'e-' + b.id + '-text');
+        var ta = document.createElement('textarea');
+        ta.id = 'e-' + b.id + '-text';
+        ta.rows = b.type === 'list' ? 4 : 2;
+        ta.maxLength = BLOCK_MAX[b.type];
+        ta.value = b.text || '';
+        ta.addEventListener('input', function () { b.text = ta.value; });
+        xf.appendChild(xl);
+        xf.appendChild(ta);
+        box.appendChild(xf);
+      }
       box.appendChild(el('p', 'hint', BLOCK_HINT[b.type]));
       host.appendChild(box);
     });
@@ -964,9 +1023,9 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
 
   function addBlock(type) {
     if (!draft || draft.blocks.length >= MAX_BLOCKS) return;
-    var b = { id: uid(), type: type, text: '' };
+    var b = type === 'pill' ? { id: uid(), type: 'pill', items: [''] } : { id: uid(), type: type, text: '' };
     draft.blocks.push(b);
-    rebuildEditor('e-' + b.id + '-text');
+    rebuildEditor('e-' + b.id + (type === 'pill' ? '-p0' : '-text'));
   }
   $('add-para').addEventListener('click', function () { addBlock('text'); });
   $('add-list').addEventListener('click', function () { addBlock('list'); });
