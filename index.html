@@ -6,7 +6,7 @@
 <style>
 /* Layout: wall display, landscape, two columns. Left: title, plan, Wi-Fi. Right: tap-to-check-in board.
    Everything is sized in --u (1% of screen width on a 16:9 screen) so it scales to any landscape display.
-   Narrow or square screens stack into one column. Colors and text sizes come from the tokens below and can be changed in settings. */
+   Narrow or square screens stack into one column. Colors come from the tokens below and can be changed in settings. */
 :root {
   --ink: #11151c;
   --glow: rgba(242, 185, 92, 0.12);
@@ -27,16 +27,6 @@
   --font-body: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --u: min(1vw, 1.7778vh);
-
-  /* Text size multipliers (1 = 100%) */
-  --s-eyebrow: 1;
-  --s-title: 1;
-  --s-blocks: 1;
-  --s-wifi: 1;
-  --s-board-head: 1;
-  --s-board-groups: 1;
-  --s-board-btns: 1;
-
   color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -69,25 +59,25 @@ button { font: inherit; color: inherit; }
 .left { position: relative; display: grid; grid-template-rows: auto auto; align-content: space-between; gap: calc(var(--u) * 2.2); }
 .watermark { position: absolute; right: calc(var(--u) * -1); top: calc(var(--u) * -1); width: calc(var(--u) * 17); height: calc(var(--u) * 17); color: var(--amber); opacity: 0.07; transform: rotate(14deg); pointer-events: none; }
 .hero { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 1.3); }
-.eyebrow { display: flex; align-items: center; gap: calc(var(--u) * 0.9); margin: 0; font-size: calc(var(--u) * 1.7 * var(--s-eyebrow)); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber-text); }
-.eyebrow svg { flex: none; width: calc(var(--u) * 2.6 * var(--s-eyebrow)); height: calc(var(--u) * 2.6 * var(--s-eyebrow)); }
-h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: calc(var(--u) * 7.4 * var(--s-title)); line-height: 0.95; letter-spacing: -0.025em; overflow-wrap: anywhere; }
+.eyebrow { display: flex; align-items: center; gap: calc(var(--u) * 0.9); margin: 0; font-size: calc(var(--u) * 1.7); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber-text); }
+.eyebrow svg { flex: none; width: calc(var(--u) * 2.6); height: calc(var(--u) * 2.6); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: calc(var(--u) * 7.4); line-height: 0.95; letter-spacing: -0.025em; overflow-wrap: anywhere; }
 .blocks { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 1.3); max-width: 100%; min-width: 0; }
 .blocks:empty { display: none; }
 .pills { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: calc(var(--u) * 1.1) calc(var(--u) * 1.2); max-width: 100%; }
 .pills .when { margin: 0; text-align: center; overflow-wrap: anywhere; }
-.tagline { margin: 0; max-width: calc(var(--u) * 40); font-size: calc(var(--u) * 2.5 * var(--s-blocks)); line-height: 1.3; font-weight: 500; }
-.menu { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 0.3) calc(var(--u) * 1.1); list-style: none; margin: 0; padding: 0; font-size: calc(var(--u) * 2 * var(--s-blocks)); color: var(--muted); }
+.tagline { margin: 0; max-width: calc(var(--u) * 40); font-size: calc(var(--u) * 2.5); line-height: 1.3; font-weight: 500; }
+.menu { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 0.3) calc(var(--u) * 1.1); list-style: none; margin: 0; padding: 0; font-size: calc(var(--u) * 2); color: var(--muted); }
 .menu li + li::before { content: "\00b7"; margin-right: calc(var(--u) * 1.1); color: var(--amber-text); font-weight: 700; }
-.when { margin: calc(var(--u) * 0.4) 0 0; padding: calc(var(--u) * 0.8) calc(var(--u) * 2); border: calc(var(--u) * 0.2) solid var(--amber); border-radius: 999px; font-size: calc(var(--u) * 2.2 * var(--s-blocks)); font-weight: 700; color: var(--amber-text); }
+.when { margin: calc(var(--u) * 0.4) 0 0; padding: calc(var(--u) * 0.8) calc(var(--u) * 2); border: calc(var(--u) * 0.2) solid var(--amber); border-radius: 999px; font-size: calc(var(--u) * 2.2); font-weight: 700; color: var(--amber-text); }
 
 .wifi { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: calc(var(--u) * 2.4); padding: calc(var(--u) * 2.2); background: var(--panel); border: calc(var(--u) * 0.15) solid var(--line); border-radius: calc(var(--u) * 2); }
 .wifi-text { display: grid; gap: calc(var(--u) * 1.4); min-width: 0; }
 .kv { display: grid; gap: calc(var(--u) * 0.2); min-width: 0; }
-.k { display: flex; align-items: center; flex-wrap: wrap; gap: calc(var(--u) * 1); font-size: calc(var(--u) * 1.5 * var(--s-wifi)); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.tag { padding: calc(var(--u) * 0.2) calc(var(--u) * 1); border-radius: 999px; background: var(--amber); color: var(--amber-ink); font-size: calc(var(--u) * 1.4 * var(--s-wifi)); letter-spacing: 0.04em; text-transform: none; }
-.v { font-family: var(--font-display); font-size: calc(var(--u) * 3.6 * var(--s-wifi)); font-weight: 700; line-height: 1.05; overflow-wrap: anywhere; }
-.v.mono { font-family: var(--font-mono); font-weight: 500; font-size: calc(var(--u) * 3.2 * var(--s-wifi)); letter-spacing: 0.02em; }
+.k { display: flex; align-items: center; flex-wrap: wrap; gap: calc(var(--u) * 1); font-size: calc(var(--u) * 1.5); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.tag { padding: calc(var(--u) * 0.2) calc(var(--u) * 1); border-radius: 999px; background: var(--amber); color: var(--amber-ink); font-size: calc(var(--u) * 1.4); letter-spacing: 0.04em; text-transform: none; }
+.v { font-family: var(--font-display); font-size: calc(var(--u) * 3.6); font-weight: 700; line-height: 1.05; overflow-wrap: anywhere; }
+.v.mono { font-family: var(--font-mono); font-weight: 500; font-size: calc(var(--u) * 3.2); letter-spacing: 0.02em; }
 .qr { width: calc(var(--u) * 13); aspect-ratio: 1; display: grid; place-items: center; padding: calc(var(--u) * 0.3); background: #fff; border-radius: calc(var(--u) * 1.2); }
 .qr svg { display: block; width: 100%; height: 100%; }
 .qr-missing { padding: calc(var(--u) * 1); text-align: center; font-size: calc(var(--u) * 1.6); color: #1a2029; }
@@ -96,22 +86,22 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
 /* Right column */
 .board { display: flex; flex-direction: column; gap: calc(var(--u) * 1.6); min-height: 0; overflow: auto; padding: calc(var(--u) * 2.4); background: var(--panel); border: calc(var(--u) * 0.15) solid var(--line); border-radius: calc(var(--u) * 2); }
 .board-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: calc(var(--u) * 1.5); }
-.board h2 { margin: 0; font-family: var(--font-display); font-size: calc(var(--u) * 4 * var(--s-board-head)); font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; }
-.board-head p { margin: 0; color: var(--muted); font-size: calc(var(--u) * 1.8 * var(--s-board-head)); }
+.board h2 { margin: 0; font-family: var(--font-display); font-size: calc(var(--u) * 4); font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; }
+.board-head p { margin: 0; color: var(--muted); font-size: calc(var(--u) * 1.8); }
 #groups { display: grid; gap: calc(var(--u) * 1.6); }
 .group { display: grid; gap: calc(var(--u) * 1); }
 .group-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: calc(var(--u) * 1.2); }
-.group-head h3 { margin: 0; font-size: calc(var(--u) * 1.7 * var(--s-board-groups)); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-.note { color: var(--muted); font-size: calc(var(--u) * 1.7 * var(--s-board-groups)); }
-.stat { margin-left: auto; color: var(--sage-text); font-size: calc(var(--u) * 1.8 * var(--s-board-groups)); font-weight: 700; }
+.group-head h3 { margin: 0; font-size: calc(var(--u) * 1.7); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.note { color: var(--muted); font-size: calc(var(--u) * 1.7); }
+.stat { margin-left: auto; color: var(--sage-text); font-size: calc(var(--u) * 1.8); font-weight: 700; }
 .opts { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 1.2); }
-.opt { position: relative; flex: 1 1 calc((100% - var(--u) * 2.4) / 3 - 1px); min-width: 0; min-height: max(48px, calc(var(--u) * 6.2)); padding: calc(var(--u) * 0.8) calc(var(--u) * 0.7); font-size: calc(var(--u) * 1.9 * var(--s-board-btns)); font-weight: 700; line-height: 1.15; overflow-wrap: break-word; background: var(--panel-hi); border: calc(var(--u) * 0.2) solid var(--line); border-radius: calc(var(--u) * 1.5); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform 0.08s ease, border-color 0.15s ease, background-color 0.15s ease; }
+.opt { position: relative; flex: 1 1 calc((100% - var(--u) * 2.4) / 3 - 1px); min-width: 0; min-height: max(48px, calc(var(--u) * 6.2)); padding: calc(var(--u) * 0.8) calc(var(--u) * 0.7); font-size: calc(var(--u) * 1.9); font-weight: 700; line-height: 1.15; overflow-wrap: break-word; background: var(--panel-hi); border: calc(var(--u) * 0.2) solid var(--line); border-radius: calc(var(--u) * 1.5); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform 0.08s ease, border-color 0.15s ease, background-color 0.15s ease; }
 .opt:active { transform: scale(0.97); }
 .opt.has { border-color: var(--sage); background: var(--sage-tint); }
 .opt.pulse { animation: pulse 0.45s ease-out; }
 @keyframes pulse { from { box-shadow: 0 0 0 0 var(--sage-tint); } to { box-shadow: 0 0 0 calc(var(--u) * 1.4) transparent; } }
 .count[hidden] { display: none !important; }
-.count { position: absolute; top: calc(var(--u) * -0.9); right: calc(var(--u) * -0.6); display: grid; place-items: center; min-width: calc(var(--u) * 3); height: calc(var(--u) * 3); padding: 0 calc(var(--u) * 0.7); border-radius: 999px; background: var(--sage); color: var(--sage-ink); font-size: calc(var(--u) * 1.8 * var(--s-board-btns)); font-weight: 700; font-variant-numeric: tabular-nums; }
+.count { position: absolute; top: calc(var(--u) * -0.9); right: calc(var(--u) * -0.6); display: grid; place-items: center; min-width: calc(var(--u) * 3); height: calc(var(--u) * 3); padding: 0 calc(var(--u) * 0.7); border-radius: 999px; background: var(--sage); color: var(--sage-ink); font-size: calc(var(--u) * 1.8); font-weight: 700; font-variant-numeric: tabular-nums; }
 .board-foot { display: flex; align-items: center; flex-wrap: wrap; gap: calc(var(--u) * 1.2); margin-top: auto; }
 .since { flex: 1 1 calc(var(--u) * 12); min-width: 0; margin: 0; color: var(--muted); font-size: calc(var(--u) * 1.6); }
 .btn { min-height: max(44px, calc(var(--u) * 5)); padding: calc(var(--u) * 0.9) calc(var(--u) * 1.8); font-size: calc(var(--u) * 1.8); font-weight: 700; background: transparent; border: calc(var(--u) * 0.2) solid var(--line); border-radius: calc(var(--u) * 1.2); cursor: pointer; touch-action: manipulation; }
@@ -137,10 +127,6 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
 .field input, .field select, .field textarea, .orow input[type="text"] { width: 100%; min-height: max(44px, calc(var(--u) * 6)); padding: calc(var(--u) * 1.1) calc(var(--u) * 1.5); font: inherit; font-size: max(16px, calc(var(--u) * 2.1)); color: var(--text); background: var(--ink); border: calc(var(--u) * 0.2) solid var(--line); border-radius: calc(var(--u) * 1.2); }
 .field textarea { resize: vertical; line-height: 1.3; }
 .field input[type="color"] { padding: calc(var(--u) * 0.3); cursor: pointer; }
-.size-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: calc(var(--u) * 0.8); }
-.size-row label { display: flex; justify-content: space-between; align-items: baseline; gap: calc(var(--u) * 1); font-size: calc(var(--u) * 1.5); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); grid-column: 1 / -1; }
-.size-val { font-family: var(--font-mono); color: var(--text); font-size: calc(var(--u) * 1.6); letter-spacing: 0; }
-.field input[type="range"] { min-height: 36px; padding: 0; background: transparent; border: 0; accent-color: var(--amber); cursor: pointer; }
 .hint { margin: 0; color: var(--muted); font-size: calc(var(--u) * 1.7); }
 .editor { display: grid; gap: calc(var(--u) * 1.6); }
 .gbox { display: grid; gap: calc(var(--u) * 1.2); padding: calc(var(--u) * 2); background: var(--ink); border: calc(var(--u) * 0.15) solid var(--line); border-radius: calc(var(--u) * 1.6); }
@@ -285,42 +271,6 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
         <button class="btn" id="add-group" type="button">Add a question</button>
       </section>
 
-      <section class="set" aria-labelledby="s-sizes">
-        <h3 id="s-sizes">Text sizes</h3>
-        <p class="hint">Adjust the text scale for each section. 100% is the default size.</p>
-        <div class="grid2">
-          <div class="field size-row">
-            <label for="f-sz-eyebrow">Small heading <span class="size-val" id="v-sz-eyebrow">100%</span></label>
-            <input id="f-sz-eyebrow" type="range" min="50" max="180" step="5" value="100">
-          </div>
-          <div class="field size-row">
-            <label for="f-sz-title">Main title <span class="size-val" id="v-sz-title">100%</span></label>
-            <input id="f-sz-title" type="range" min="50" max="180" step="5" value="100">
-          </div>
-          <div class="field size-row">
-            <label for="f-sz-blocks">Left side blocks <span class="size-val" id="v-sz-blocks">100%</span></label>
-            <input id="f-sz-blocks" type="range" min="50" max="180" step="5" value="100">
-          </div>
-          <div class="field size-row">
-            <label for="f-sz-wifi">Wi-Fi box <span class="size-val" id="v-sz-wifi">100%</span></label>
-            <input id="f-sz-wifi" type="range" min="50" max="180" step="5" value="100">
-          </div>
-          <div class="field size-row">
-            <label for="f-sz-boardHead">Board title &amp; hint <span class="size-val" id="v-sz-boardHead">100%</span></label>
-            <input id="f-sz-boardHead" type="range" min="50" max="180" step="5" value="100">
-          </div>
-          <div class="field size-row">
-            <label for="f-sz-boardGroups">Question headings <span class="size-val" id="v-sz-boardGroups">100%</span></label>
-            <input id="f-sz-boardGroups" type="range" min="50" max="180" step="5" value="100">
-          </div>
-          <div class="field size-row">
-            <label for="f-sz-boardBtns">Answer buttons <span class="size-val" id="v-sz-boardBtns">100%</span></label>
-            <input id="f-sz-boardBtns" type="range" min="50" max="180" step="5" value="100">
-          </div>
-        </div>
-        <div><button class="btn small" id="reset-sizes" type="button">Original sizes</button></div>
-      </section>
-
       <section class="set" aria-labelledby="s-colors">
         <h3 id="s-colors">Colors</h3>
         <div class="grid3">
@@ -347,16 +297,6 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
   var KEY = 'pack-night-v2';
   var MAX_GROUPS = 8, MAX_OPTS = 8, MAX_MENU = 12, MAX_BLOCKS = 8, MAX_PILLS = 8;
 
-  var SIZE_KEYS = [
-    ['eyebrow', '--s-eyebrow'],
-    ['title', '--s-title'],
-    ['blocks', '--s-blocks'],
-    ['wifi', '--s-wifi'],
-    ['boardHead', '--s-board-head'],
-    ['boardGroups', '--s-board-groups'],
-    ['boardBtns', '--s-board-btns']
-  ];
-
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -367,10 +307,6 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
   function uid() { return 'x' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3); }
 
   /* ---------- Content model ---------- */
-  function defaultSizes() {
-    return { eyebrow: 100, title: 100, blocks: 100, wifi: 100, boardHead: 100, boardGroups: 100, boardBtns: 100 };
-  }
-
   function defaultCfg() {
     return {
       eyebrow: 'Weekly open door',
@@ -387,7 +323,6 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
       undoLabel: 'Undo last tap',
       resetLabel: 'Reset for next week',
       colors: { bg: '#11151c', accent: '#f2b95c', hi: '#7fcdb6' },
-      sizes: defaultSizes(),
       groups: [
         { id: 'g-dinner', label: 'Dinner?', note: '', totalLabel: 'eating', opts: [
           { id: 'yes', label: "I'm eating", total: true },
@@ -410,11 +345,6 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
 
   function str(v, fb, max) { return typeof v === 'string' ? v.slice(0, max) : fb; }
   function hexOr(v, fb) { return typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : fb; }
-  function pctOr(v, fb) {
-    var n = typeof v === 'number' ? v : Number(v);
-    if (!isFinite(n)) return fb;
-    return Math.max(50, Math.min(180, Math.round(n / 5) * 5));
-  }
 
   function cleanCfg(raw) {
     var d = defaultCfg();
@@ -432,13 +362,6 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
     var rc = raw.colors && typeof raw.colors === 'object' ? raw.colors : {};
     c.colors = { bg: hexOr(rc.bg, d.colors.bg), accent: hexOr(rc.accent, d.colors.accent), hi: hexOr(rc.hi, d.colors.hi) };
 
-    var rs = raw.sizes && typeof raw.sizes === 'object' ? raw.sizes : {};
-    c.sizes = {};
-    SIZE_KEYS.forEach(function (pair) {
-      var k = pair[0];
-      c.sizes[k] = pctOr(rs[k], d.sizes[k]);
-    });
-
     var seen = {};
     function fresh(id) {
       if (typeof id !== 'string' || !/^[A-Za-z][A-Za-z0-9_-]{0,23}$/.test(id) || seen[id]) id = uid();
@@ -450,6 +373,7 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
     if (Array.isArray(raw.blocks)) {
       rawBlocks = raw.blocks;
     } else {
+      // Pages saved before blocks existed kept a tagline, an activities list and a day and time.
       var tg = str(raw.tagline, null, 300), wh = str(raw.when, null, 100);
       var mn = Array.isArray(raw.menu) ? raw.menu.filter(function (x) { return typeof x === 'string'; }).join('\n') : null;
       rawBlocks = [
@@ -463,6 +387,7 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
       if (!b || typeof b !== 'object') return;
       var type = b.type === 'list' || b.type === 'pill' ? b.type : 'text';
       if (type === 'pill') {
+        // Older saves kept a single text; split it into one badge per line.
         var items = Array.isArray(b.items) ? b.items : str(b.text, '', 600).split('\n');
         items = items.map(function (x) { return typeof x === 'string' ? x.trim().slice(0, 100) : ''; }).filter(Boolean).slice(0, MAX_PILLS);
         if (!items.length) return;
@@ -548,7 +473,7 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
     return t;
   }
 
-  /* ---------- Colors & Text Sizes ---------- */
+  /* ---------- Colors ---------- */
   var THEME_KEYS = ['--ink', '--panel', '--panel-hi', '--line', '--text', '--muted', '--amber', '--amber-text', '--amber-ink', '--sage', '--sage-text', '--sage-ink', '--sage-tint', '--glow'];
 
   function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
@@ -591,15 +516,6 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
     set('--sage-tint', 'rgba(' + hi.join(',') + ',0.15)');
     set('--glow', 'rgba(' + ac.join(',') + ',' + (light ? 0.18 : 0.12) + ')');
     root.setProperty('color-scheme', light ? 'light' : 'dark');
-  }
-
-  function applySizes(sizes) {
-    var root = document.documentElement.style;
-    var s = sizes || defaultSizes();
-    SIZE_KEYS.forEach(function (pair) {
-      var val = pctOr(s[pair[0]], 100);
-      root.setProperty(pair[1], (val / 100).toString());
-    });
   }
 
   /* ---------- Wi-Fi and QR ---------- */
@@ -683,4 +599,505 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
   /* ---------- Board ---------- */
   var refs = {}, statEls = {};
 
-  function buildBoard
+  function buildBoard() {
+    var host = $('groups');
+    host.textContent = '';
+    refs = {};
+    statEls = {};
+    state.cfg.groups.forEach(function (g) {
+      var wrap = el('div', 'group');
+      var head = el('div', 'group-head');
+      if (g.label) head.appendChild(el('h3', null, g.label));
+      if (g.note) head.appendChild(el('span', 'note', g.note));
+      if (g.totalLabel) {
+        var st = el('span', 'stat');
+        head.appendChild(st);
+        statEls[g.id] = st;
+      }
+      if (head.childNodes.length) wrap.appendChild(head);
+
+      var row = el('div', 'opts');
+      g.opts.forEach(function (o) {
+        var b = el('button', 'opt');
+        b.type = 'button';
+        b.appendChild(el('span', null, o.label));
+        var c = el('span', 'count');
+        c.hidden = true;
+        c.setAttribute('aria-hidden', 'true');
+        b.appendChild(c);
+        var holdTimer = null;
+        var longPressed = false;
+        function clearHold() {
+          if (holdTimer !== null) {
+            clearTimeout(holdTimer);
+            holdTimer = null;
+          }
+        }
+        b.addEventListener('pointerdown', function (event) {
+          if (event.button !== undefined && event.button !== 0) return;
+          longPressed = false;
+          clearHold();
+          holdTimer = setTimeout(function () {
+            holdTimer = null;
+            longPressed = true;
+            removeTap(o.id);
+          }, 550);
+        });
+        b.addEventListener('pointerup', clearHold);
+        b.addEventListener('pointerleave', clearHold);
+        b.addEventListener('pointercancel', function () {
+          clearHold();
+          longPressed = false;
+        });
+        b.addEventListener('contextmenu', function (event) { event.preventDefault(); });
+        b.addEventListener('click', function () {
+          if (longPressed) {
+            longPressed = false;
+            return;
+          }
+          tap(o.id);
+        });
+        row.appendChild(b);
+        refs[o.id] = { btn: b, count: c, label: o.label };
+      });
+      wrap.appendChild(row);
+      host.appendChild(wrap);
+    });
+  }
+
+  function sinceText() {
+    if (!state.since) return 'No taps yet this week';
+    try {
+      return 'Counting since ' + new Date(state.since).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+    } catch (e) { return 'Counting taps'; }
+  }
+
+  function renderCounts() {
+    state.cfg.groups.forEach(function (g) {
+      var sum = 0;
+      g.opts.forEach(function (o) {
+        var ref = refs[o.id], n = count(o.id);
+        ref.count.textContent = n;
+        ref.count.hidden = n === 0;
+        ref.btn.classList.toggle('has', n > 0);
+        ref.btn.setAttribute('aria-label', o.label + (n ? ', ' + n + ' so far' : ''));
+        if (o.total) sum += n;
+      });
+      if (statEls[g.id]) statEls[g.id].textContent = sum ? sum + ' ' + g.totalLabel : '';
+    });
+ // Hidden code   $('since').textContent = sinceText();
+    $('undo').disabled = state.undo.length === 0;
+  }
+
+  function pulse(id) {
+    var b = refs[id] && refs[id].btn;
+    if (!b) return;
+    b.classList.remove('pulse');
+    void b.offsetWidth;
+    b.classList.add('pulse');
+    setTimeout(function () { b.classList.remove('pulse'); }, 500);
+  }
+
+  function announce(text) {
+    var live = $('live');
+    live.textContent = '';
+    live.textContent = text;
+  }
+
+  function tap(id) {
+    state.tally[id] = count(id) + 1;
+    state.undo.push(id);
+    if (state.undo.length > 60) state.undo.shift();
+    if (!state.since) state.since = Date.now();
+    save();
+    renderCounts();
+    pulse(id);
+    announce(refs[id].label + ', ' + count(id));
+  }
+
+  function removeTap(id) {
+    if (count(id) <= 0) return;
+    state.tally[id] = count(id) - 1;
+    if (!state.tally[id]) delete state.tally[id];
+
+    // Keep the global Undo history consistent by removing the most recent
+    // matching tap for this option.
+    for (var i = state.undo.length - 1; i >= 0; i--) {
+      if (state.undo[i] === id) {
+        state.undo.splice(i, 1);
+        break;
+      }
+    }
+
+    if (total() === 0) state.since = null;
+    save();
+    renderCounts();
+    announce(refs[id].label + ', ' + count(id) + ' remaining');
+  }
+
+  function undo() {
+    var id = state.undo.pop();
+    if (!id) return;
+    state.tally[id] = Math.max(0, count(id) - 1);
+    if (!state.tally[id]) delete state.tally[id];
+    if (total() === 0) state.since = null;
+    save();
+    renderCounts();
+    announce('Last tap undone');
+  }
+
+  function disarm() {
+    armed = false;
+    clearTimeout(armTimer);
+    var r = $('reset');
+    r.classList.remove('armed');
+    r.textContent = state.cfg.resetLabel;
+  }
+
+  function reset() {
+    if (!armed) {
+      armed = true;
+      var r = $('reset');
+      r.classList.add('armed');
+      r.textContent = 'Tap again to clear all';
+      armTimer = setTimeout(disarm, 4000);
+      return;
+    }
+    disarm();
+    state.tally = {};
+    state.undo = [];
+    state.since = null;
+    save();
+    renderCounts();
+    announce('All counts cleared');
+  }
+
+  function renderAll() {
+    applyTheme(state.cfg.colors);
+    renderText();
+    renderWifi();
+    buildBoard();
+    renderCounts();
+  }
+
+  $('undo').addEventListener('click', undo);
+  $('reset').addEventListener('click', reset);
+
+  /* ---------- Editing sheet ---------- */
+  var overlay = $('overlay');
+  var draft = null, dwifi = null;
+
+  var BIND = [
+    ['f-eyebrow', 'eyebrow'], ['f-title', 'title'],
+    ['f-wifilabel', 'wifiLabel'], ['f-passlabel', 'passLabel'],
+    ['f-boardtitle', 'boardTitle'], ['f-boardhint', 'boardHint'], ['f-undo', 'undoLabel'], ['f-reset', 'resetLabel']
+  ];
+
+  BIND.forEach(function (b) {
+    $(b[0]).addEventListener('input', function () { if (draft) draft[b[1]] = $(b[0]).value; });
+  });
+  $('f-ssid').addEventListener('input', function () { if (dwifi) dwifi.ssid = $('f-ssid').value; });
+  $('f-pass').addEventListener('input', function () { if (dwifi) dwifi.pass = $('f-pass').value; });
+  $('f-sec').addEventListener('change', function () { if (dwifi) dwifi.sec = $('f-sec').value; });
+  [['f-c-bg', 'bg'], ['f-c-accent', 'accent'], ['f-c-hi', 'hi']].forEach(function (c) {
+    $(c[0]).addEventListener('input', function () {
+      if (!draft) return;
+      draft.colors[c[1]] = $(c[0]).value;
+      applyTheme(draft.colors);
+    });
+  });
+
+  function moveItem(arr, i, dir) {
+    var j = i + dir;
+    if (j < 0 || j >= arr.length) return;
+    var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+
+  function smallBtn(text, disabled, fn, label) {
+    var b = el('button', 'btn small', text);
+    b.type = 'button';
+    b.disabled = !!disabled;
+    if (label) b.setAttribute('aria-label', label);
+    b.addEventListener('click', fn);
+    return b;
+  }
+
+  function textField(id, label, value, max, placeholder, onInput) {
+    var f = el('div', 'field');
+    var l = el('label', null, label);
+    l.setAttribute('for', id);
+    var i = document.createElement('input');
+    i.type = 'text';
+    i.id = id;
+    i.value = value;
+    i.maxLength = max;
+    if (placeholder) i.placeholder = placeholder;
+    i.addEventListener('input', function () { onInput(i.value); });
+    f.appendChild(l);
+    f.appendChild(i);
+    return f;
+  }
+
+  function rebuildEditor(focusId) {
+    var body = $('sheet-body'), top = body.scrollTop;
+    buildEditor();
+    body.scrollTop = top;
+    if (focusId && $(focusId)) $(focusId).focus();
+  }
+
+  function buildEditor() {
+    var host = $('editor');
+    host.textContent = '';
+    draft.groups.forEach(function (g, gi) {
+      var q = 'question ' + (gi + 1);
+      var box = el('div', 'gbox');
+      var top = el('div', 'gbox-top');
+      top.appendChild(el('strong', null, 'Question ' + (gi + 1)));
+      var acts = el('div', 'row-acts');
+      acts.appendChild(smallBtn('Up', gi === 0, function () { moveItem(draft.groups, gi, -1); rebuildEditor(); }, 'Move ' + q + ' up'));
+      acts.appendChild(smallBtn('Down', gi === draft.groups.length - 1, function () { moveItem(draft.groups, gi, 1); rebuildEditor(); }, 'Move ' + q + ' down'));
+      acts.appendChild(smallBtn('Remove', false, function () { draft.groups.splice(gi, 1); rebuildEditor(); }, 'Remove ' + q));
+      top.appendChild(acts);
+      box.appendChild(top);
+      box.appendChild(textField('e-' + g.id + '-label', 'Question', g.label, 60, 'Dinner?', function (v) { g.label = v; }));
+      box.appendChild(textField('e-' + g.id + '-note', 'Note beside it (optional)', g.note, 80, 'Dinner around 7', function (v) { g.note = v; }));
+      box.appendChild(textField('e-' + g.id + '-total', 'Running total label (optional)', g.totalLabel, 24, 'eating', function (v) { g.totalLabel = v; }));
+      box.appendChild(el('p', 'hint', 'Answers marked Counts add up to the running total.'));
+
+      g.opts.forEach(function (o, oi) {
+        var a = 'answer ' + (oi + 1) + ' of ' + q;
+        var row = el('div', 'orow');
+        var inp = document.createElement('input');
+        inp.type = 'text';
+        inp.id = 'e-' + o.id + '-label';
+        inp.value = o.label;
+        inp.maxLength = 40;
+        inp.placeholder = 'Answer';
+        inp.setAttribute('aria-label', 'Text of ' + a);
+        inp.addEventListener('input', function () { o.label = inp.value; });
+        row.appendChild(inp);
+
+        var chk = el('label', 'chk');
+        var cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.id = 'e-' + o.id + '-counts';
+        cb.checked = !!o.total;
+        cb.addEventListener('change', function () { o.total = cb.checked; });
+        chk.appendChild(cb);
+        chk.appendChild(document.createTextNode('Counts'));
+        row.appendChild(chk);
+
+        row.appendChild(smallBtn('Up', oi === 0, function () { moveItem(g.opts, oi, -1); rebuildEditor(); }, 'Move ' + a + ' up'));
+        row.appendChild(smallBtn('Down', oi === g.opts.length - 1, function () { moveItem(g.opts, oi, 1); rebuildEditor(); }, 'Move ' + a + ' down'));
+        row.appendChild(smallBtn('Remove', false, function () { g.opts.splice(oi, 1); rebuildEditor(); }, 'Remove ' + a));
+        box.appendChild(row);
+      });
+
+      if (g.opts.length < MAX_OPTS) {
+        box.appendChild(smallBtn('Add an answer', false, function () {
+          var o = { id: uid(), label: '', total: false };
+          g.opts.push(o);
+          rebuildEditor('e-' + o.id + '-label');
+        }));
+      }
+      host.appendChild(box);
+    });
+    $('add-group').disabled = draft.groups.length >= MAX_GROUPS;
+    buildBlockEditor();
+  }
+
+  $('add-group').addEventListener('click', function () {
+    if (!draft || draft.groups.length >= MAX_GROUPS) return;
+    var g = { id: uid(), label: '', note: '', totalLabel: '', opts: [
+      { id: uid(), label: '', total: false }, { id: uid(), label: '', total: false }
+    ] };
+    draft.groups.push(g);
+    rebuildEditor('e-' + g.id + '-label');
+  });
+
+  var BLOCK_TYPES = [['text', 'Paragraph'], ['list', 'List with dots between items'], ['pill', 'Badges with an outline']];
+  var BLOCK_HINT = {
+    text: 'Shown as larger text under the title.',
+    list: 'One item per line. Shown in a row with dots between them.',
+    pill: 'Each badge has an outline. Two fit on a line.'
+  };
+  var BLOCK_MAX = { text: 300, list: 600 };
+
+  function pillItems(text) {
+    return String(text || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, MAX_PILLS);
+  }
+
+  function changeBlockType(b, next) {
+    var prev = b.type;
+    if (prev === next) return;
+    if (prev === 'pill') {
+      b.text = (b.items || []).map(function (x) { return x.trim(); }).filter(Boolean).join(next === 'list' ? '\n' : ', ');
+      delete b.items;
+    } else if (next === 'pill') {
+      b.items = pillItems(b.text);
+      if (!b.items.length) b.items = [''];
+      delete b.text;
+    }
+    b.type = next;
+  }
+
+  function buildBlockEditor() {
+    var host = $('beditor');
+    host.textContent = '';
+    if (!draft.blocks.length) {
+      host.appendChild(el('p', 'hint', 'No blocks. The left side shows only the title and the Wi-Fi.'));
+    }
+    draft.blocks.forEach(function (b, bi) {
+      var q = 'block ' + (bi + 1);
+      var box = el('div', 'gbox');
+      var top = el('div', 'gbox-top');
+      top.appendChild(el('strong', null, 'Block ' + (bi + 1)));
+      var acts = el('div', 'row-acts');
+      acts.appendChild(smallBtn('Up', bi === 0, function () { moveItem(draft.blocks, bi, -1); rebuildEditor(); }, 'Move ' + q + ' up'));
+      acts.appendChild(smallBtn('Down', bi === draft.blocks.length - 1, function () { moveItem(draft.blocks, bi, 1); rebuildEditor(); }, 'Move ' + q + ' down'));
+      acts.appendChild(smallBtn('Remove', false, function () { draft.blocks.splice(bi, 1); rebuildEditor(); }, 'Remove ' + q));
+      top.appendChild(acts);
+      box.appendChild(top);
+
+      var tf = el('div', 'field');
+      var tl = el('label', null, 'Type');
+      tl.setAttribute('for', 'e-' + b.id + '-type');
+      var sel = document.createElement('select');
+      sel.id = 'e-' + b.id + '-type';
+      BLOCK_TYPES.forEach(function (t) {
+        var op = el('option', null, t[1]);
+        op.value = t[0];
+        sel.appendChild(op);
+      });
+      sel.value = b.type;
+      sel.addEventListener('change', function () { changeBlockType(b, sel.value); rebuildEditor('e-' + b.id + '-type'); });
+      tf.appendChild(tl);
+      tf.appendChild(sel);
+      box.appendChild(tf);
+
+      if (b.type === 'pill') {
+        if (!b.items) b.items = [];
+        b.items.forEach(function (t, pi) {
+          var a = 'badge ' + (pi + 1) + ' of ' + q;
+          var row = el('div', 'orow');
+          var inp = document.createElement('input');
+          inp.type = 'text';
+          inp.id = 'e-' + b.id + '-p' + pi;
+          inp.value = t;
+          inp.maxLength = 100;
+          inp.placeholder = 'Badge text';
+          inp.setAttribute('aria-label', 'Text of ' + a);
+          inp.addEventListener('input', function () { b.items[pi] = inp.value; });
+          row.appendChild(inp);
+          row.appendChild(smallBtn('Up', pi === 0, function () { moveItem(b.items, pi, -1); rebuildEditor(); }, 'Move ' + a + ' up'));
+          row.appendChild(smallBtn('Down', pi === b.items.length - 1, function () { moveItem(b.items, pi, 1); rebuildEditor(); }, 'Move ' + a + ' down'));
+          row.appendChild(smallBtn('Remove', false, function () { b.items.splice(pi, 1); rebuildEditor(); }, 'Remove ' + a));
+          box.appendChild(row);
+        });
+        if (b.items.length < MAX_PILLS) {
+          box.appendChild(smallBtn('Add a badge', false, function () {
+            b.items.push('');
+            rebuildEditor('e-' + b.id + '-p' + (b.items.length - 1));
+          }));
+        }
+      } else {
+        var xf = el('div', 'field');
+        var xl = el('label', null, b.type === 'list' ? 'Items' : 'Text');
+        xl.setAttribute('for', 'e-' + b.id + '-text');
+        var ta = document.createElement('textarea');
+        ta.id = 'e-' + b.id + '-text';
+        ta.rows = b.type === 'list' ? 4 : 2;
+        ta.maxLength = BLOCK_MAX[b.type];
+        ta.value = b.text || '';
+        ta.addEventListener('input', function () { b.text = ta.value; });
+        xf.appendChild(xl);
+        xf.appendChild(ta);
+        box.appendChild(xf);
+      }
+      box.appendChild(el('p', 'hint', BLOCK_HINT[b.type]));
+      host.appendChild(box);
+    });
+    var full = draft.blocks.length >= MAX_BLOCKS;
+    ['add-para', 'add-list', 'add-pill'].forEach(function (id) { $(id).disabled = full; });
+  }
+
+  function addBlock(type) {
+    if (!draft || draft.blocks.length >= MAX_BLOCKS) return;
+    var b = type === 'pill' ? { id: uid(), type: 'pill', items: [''] } : { id: uid(), type: type, text: '' };
+    draft.blocks.push(b);
+    rebuildEditor('e-' + b.id + (type === 'pill' ? '-p0' : '-text'));
+  }
+  $('add-para').addEventListener('click', function () { addBlock('text'); });
+  $('add-list').addEventListener('click', function () { addBlock('list'); });
+  $('add-pill').addEventListener('click', function () { addBlock('pill'); });
+
+  function fillForm() {
+    $('f-ssid').value = dwifi.ssid;
+    $('f-pass').value = dwifi.pass;
+    $('f-sec').value = dwifi.sec;
+    BIND.forEach(function (b) { $(b[0]).value = draft[b[1]]; });
+    $('f-c-bg').value = draft.colors.bg;
+    $('f-c-accent').value = draft.colors.accent;
+    $('f-c-hi').value = draft.colors.hi;
+    buildEditor();
+  }
+
+  function openSheet() {
+    draft = JSON.parse(JSON.stringify(state.cfg));
+    dwifi = JSON.parse(JSON.stringify(state.wifi));
+    fillForm();
+    overlay.hidden = false;
+    $('sheet-body').scrollTop = 0;
+    $('f-ssid').focus();
+  }
+
+  function closeSheet(saved) {
+    overlay.hidden = true;
+    draft = null;
+    dwifi = null;
+    if (!saved) applyTheme(state.cfg.colors);
+    $('gear').focus();
+  }
+
+  $('restore').addEventListener('click', function () {
+    if (!draft) return;
+    draft = defaultCfg();
+    fillForm();
+    applyTheme(draft.colors);
+  });
+
+  $('reset-colors').addEventListener('click', function () {
+    if (!draft) return;
+    draft.colors = defaultCfg().colors;
+    $('f-c-bg').value = draft.colors.bg;
+    $('f-c-accent').value = draft.colors.accent;
+    $('f-c-hi').value = draft.colors.hi;
+    applyTheme(draft.colors);
+  });
+
+  $('gear').addEventListener('click', openSheet);
+  $('cancel').addEventListener('click', function () { closeSheet(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !overlay.hidden) closeSheet(false);
+  });
+
+  $('sheet').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!draft) return;
+    state.cfg = cleanCfg(draft);
+    state.wifi = cleanWifi(dwifi);
+    var ids = optIds(state.cfg), kept = {};
+    Object.keys(ids).forEach(function (id) { if (state.tally[id]) kept[id] = state.tally[id]; });
+    state.tally = kept;
+    state.undo = state.undo.filter(function (id) { return ids[id]; });
+    if (total() === 0) state.since = null;
+    save();
+    disarm();
+    renderAll();
+    closeSheet(true);
+  });
+
+  load();
+  renderAll();
+})();
+</script>
